@@ -2,6 +2,15 @@
 
 Let's talk about component design and decision why we choose them.
 
+- [Event Emitter (Observer, Singleton](#event-emitter-observer-singleton)
+- [HTTP or HTTP/2? (Strategy)](#http-or-http2-strategy)
+- [Server as Router (Proxy)](#server-as-router-proxy)
+- [Middleware Pipeline (Chain of Responsibility)](#middleware-pipeline-chain-of-responsibility)
+- [Middleware (Decorator)](#middleware-decorator)
+- [Middleware HOC (Factory)](#middleware-hoc-factory)
+- [View Engine (Bridge)](#view-engine-bridge)
+
+
 ## Event Emitter (Observer, Singleton)
 
 Event Emitter is an important component in Kalos framework. Its role is to allow any part of framework and web app to watch for any event. This is a cross-cutting concern solution.

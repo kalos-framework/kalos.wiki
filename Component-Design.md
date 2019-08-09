@@ -132,7 +132,42 @@ export default function (req, res, next) {
 
 After middleware registration, all route handlers can use above `res.redirect()` function.
 
+## Middleware HOC (Factory)
 
+All middleware should follow the same interface; however, each type of middleware might need different options for creation. Therefore, an object factory is required. In Javascript or functional programming, it is called `Higher-Order Component`, or **HOC**.
+
+This is one example of which we use to create an instance of static file serving middleware.
+
+```js
+export default function (options = {}) {
+    let opts = options || {};
+    opts.source = opts.source || path.resolve(__dirname);
+
+    return (req, res, next) => {
+        // parse URL
+        const parsedUrl = url.parse(req.url);
+        // extract URL path
+        const sanitizePath = path.normalize(parsedUrl.pathname).replace(/^(\.\.[\/\\])+/, '');
+        let pathname = path.join(opts.source, sanitizePath);
+
+        if (fs.existsSync(pathname) && fs.lstatSync(pathname).isFile()) {
+            fs.readFile(pathname, function (err, data) {
+                if (err) {
+                    // console.log('error serve: ' + err);
+                    next();
+                }
+                // based on the URL path, extract the file extention. e.g. .js, .doc, ...
+                const ext = path.parse(pathname).ext;
+                // if the file is found, set Content-type and send data
+                res.setHeader('Content-type', mimeType[ext] || 'text/plain');
+                res.end(data);
+            });
+        } else {
+            next();
+        }
+    };
+}
+```
 
 
 

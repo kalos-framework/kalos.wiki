@@ -23,3 +23,11 @@ class EventEmitter {
 
 Since we don't want to pollute the framework with a lot of emitter (publishers) that might slow down server performance and memory leak, we reduce to one single `EventEmitter` instance only. Only one single source of events, so that developers can control incoming and outgoing events.
 
+This is how singleton Event Emitter exported.
+
+```js
+export default new EventEmitter();
+```
+
+
+

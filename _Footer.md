@@ -1,1 +1,1 @@
-[Back to top](#component-design)
+Built with ♥ @ 2019.

@@ -169,5 +169,64 @@ export default function (options = {}) {
 }
 ```
 
+## View Engine (Bridge)
+
+When we build Kalos, we didn't want to provide any new templating engine. Instead, we prefer the flexibility to use any templating engines in NodeJS ecosystem, such as: `ejs`, `pug`, `handlebar`...
+
+At the moment, we have two parts (abstraction) that are likely to render template: `View`, `Response`. The actual renderer are external templating engines that is to be configured into framework, should contains at least one function signature:
+
+```js
+render(template, data, options) {}
+```
+
+The render implementation in View class:
+
+```js
+class View {
+    render(template, data, options) {
+        let opts = !!options ? Object.assign({}, this.options, options) : this.options;
+        return this.engine.render(template, data, opts);
+    }
+...
+}
+```
+
+The render implementation in Response object, which is decorated as a middleware.
+
+```
+export default function (config = {}) {
+    /**
+     * config = {
+     *    engine: ViewEngine
+     *    source: path of view directory
+     *    ext   : extension of view file to parse
+     * }
+     */
+    return (req, res, next) => {
+        res.render = (template, data, options) => {
+            let opts = !!options ? Object.assign({}, options) : {};
+            return config.engine.render(template, data, opts);
+        };
+    }
+}
+```
+
+Their template engine config is quite straight-forward.
+
+```js
+const pugEngine = require('pug');
+
+/** usage with `Response` **/
+server.use(mwResponseRender({ engine: pugEngine }));
+
+/** usage with `View` **/
+server.viewEngine({ engine: pugEngine }); // view is init from Server component.
+```
+
+If there is any template engine that developers want to use but it doesn't expose `render()` function. We can provide **an Adapter** by decorating the `Response` object in middleware. And that is a very easy task in Kalos.
+
+
+
+
 
 

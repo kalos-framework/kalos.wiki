@@ -64,6 +64,43 @@ router.get('/', homeHandler); // (2)
 
 However, at (2), developers need to register Router into Server, which will take an additional line of code to achieve that.
 
+## Middleware Pipeline (Chain of Responsibility)
+
+As you see in the architecture design, middleware is just a list of handlers that follows one to another. Therefore, we make use of CoR to achieve this.
+
+This is how it is implemented.
+
+```js
+dispatch(req, res, done) {
+    emitter.emit('Middleware:dispatch', req, res);
+
+    const iterator = (index) => {
+        if (index >= this.stack.length) {
+            log("finish middleware, calling router....");
+            emitter.emit('Middleware:dispatch:success', req, res);
+            return done(req, res);
+        }
+
+        try {
+            this.stack[index].call(this, req, res, () => {
+                emitter.emit('Middleware:dispatch:next', index);
+                iterator.call(this, ++index);
+            });
+        } catch (e) {
+            log("middleware error: %o", e);
+            emitter.emit('Middleware:dispatch:error', e);
+            return done(req, res, e);
+        }
+    };
+
+    iterator.call(this, 0);
+}
+```
+
+It might look a bit confusing for anyone new to Javascript in functional and dynamic programming style.
+
+In Javascript, a function itself is an object, so we can pass it as a parameter on function call. It means the next middleware in chain will be triggered as the last parameter when we call middleware from the stack.
+
 
 
 

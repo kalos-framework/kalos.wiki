@@ -1,6 +1,6 @@
 # Introduction
 
-![Kalos Framework](kalos_logo.png)
+![Kalos Framework](https://github.com/kalos-framework/kalos/blob/master/kalos_logo.png)
 
 **Kalos** is a simple web framework based on NodeJS.
 

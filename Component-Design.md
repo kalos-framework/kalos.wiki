@@ -101,7 +101,36 @@ It might look a bit confusing for anyone new to Javascript in functional and dyn
 
 In Javascript, a function itself is an object, so we can pass it as a parameter on function call. It means the next middleware in chain will be triggered as the last parameter when we call middleware from the stack.
 
+## Middleware (Decorator)
 
+Middleware is used to allow developers provide extra features to the framework if necessary.
+
+As mention in middleware signature:
+
+```js
+function MIDDLEWARE(req, res, next) {
+   // code here
+}
+```
+
+Two objects that go through the middleware pipeline are `req` and `res`. They are mutable object and developers can decorate them with any extra functionalities.
+
+Following is one example to provide a redirect function by decorating `res` object.
+
+```js
+export default function (req, res, next) {
+    res.redirect = (statusCode = 302, url) => {
+        res.writeHead(statusCode, {
+            'Location': url
+        });
+        res.end();
+    };
+
+    next();
+}
+```
+
+After middleware registration, all route handlers can use above `res.redirect()` function.
 
 
 

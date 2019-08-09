@@ -8,3 +8,4 @@ The framework composes of three core components:
 
 ![Kalos framework architecture](https://github.com/kalos-framework/kalos/raw/master/kalos_framework_architecture.png)
 
+All core components are managed under **Server** components.

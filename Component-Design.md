@@ -29,5 +29,24 @@ This is how singleton Event Emitter exported.
 export default new EventEmitter();
 ```
 
+## HTTP or HTTP/2? (Strategy)
+
+Depending on business requirements, developers can decide to use HTTP or HTTP/2. 
+
+Kalos provides the switch of HTTP version out of the box through server init configuration.
+
+```js
+const server = new Kalos.Server({
+    httpVersion: '2'
+});
+```
+
+The value of `httpVersion` option:
+
+- `1`: use HTTP, enable by default.
+- `2`: use HTTP/2.
+
+
+
 
 

@@ -26,7 +26,7 @@ class EventEmitter {
     // to unsubscribe
     off(event, handler) {}
     // to fire event
-    emit(event, ...data) {}
+    emit(event) {}
 }
 ```
 
